@@ -1,37 +1,29 @@
-# Titanic Survival Explorer
+# Titanic Survival App
 
-A Streamlit app for exploring passenger survival patterns and estimating survival probability. This is the Week 14 Streamlit practice app.
+Week 14 practice: a Streamlit app for Titanic data exploration and survival prediction.
 
-## Features
+## Run the app
 
-- Filter passenger records by class and sex, and download the filtered data as CSV.
-- Review survival summaries and charts for outcome, passenger class, sex, age, and fare.
-- Enter passenger details to receive a survival prediction and estimated probability.
-- Train a reproducible classifier with missing-value handling, one-hot encoding, a stratified holdout evaluation, and a final fit on all labeled rows.
-
-## Run locally
-
-The repository includes the Titanic data in `data/train.csv` and a trained model in `models/titanic.joblib`.
+The repository includes `data/train.csv` and the trained model `models/titanic.joblib`.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run titanic_app.py
+streamlit run app.py
 ```
 
-To retrain the model after changing the data, run:
+## Retrain the model
+
+Training stays separate from the Streamlit app. Run this after changing the data:
 
 ```bash
-python scripts/train_titanic_model.py
+python train_model.py
 ```
 
-The app accepts the standard Kaggle Titanic column names and lowercase equivalents. The trainer prints holdout metrics, then fits the final model on all labeled rows.
+The script fills missing Age, Fare, and Embarked values, one-hot encodes the features, makes a stratified train/test split, prints accuracy and a confusion matrix, then saves a RandomForestClassifier to `models/titanic.joblib`.
 
-## Project files
+## Practice requirements covered
 
-- `titanic_app.py` — Streamlit dashboard and survival prediction form.
-- `data/train.csv` — passenger records used by the app and trainer.
-- `models/titanic.joblib` — trained scikit-learn pipeline used for predictions.
-- `scripts/train_titanic_model.py` — model training and evaluation script.
-- `requirements.txt` — Python dependencies.
+- Cached CSV loading and a passenger dataframe.
+- Metrics for passengers, survival rate, and missing values.
+- Two chart tabs, each with WHY, WHAT, and SO WHAT explanations.
+- A required-field prediction form with a survival probability and plain-language result.
