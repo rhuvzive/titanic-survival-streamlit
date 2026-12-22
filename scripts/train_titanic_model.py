@@ -17,6 +17,13 @@ if not data_path.exists():
     raise SystemExit("Download Kaggle Titanic train.csv and save it to data/train.csv")
 
 df = pd.read_csv(data_path)
+aliases = {
+    "survived": "Survived", "pclass": "Pclass", "sex": "Sex",
+    "age": "Age", "sibsp": "SibSp", "parch": "Parch",
+    "fare": "Fare", "embarked": "Embarked",
+}
+df = df.rename(columns={column: aliases[column.lower()] for column in df.columns
+                        if column.lower() in aliases})
 features = ["Pclass", "Sex", "Age", "SibSp", "Parch", "Fare", "Embarked"]
 X, y = df[features], df["Survived"]
 numeric = ["Pclass", "Age", "SibSp", "Parch", "Fare"]
