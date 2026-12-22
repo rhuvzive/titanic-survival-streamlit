@@ -47,7 +47,7 @@ if missing_columns:
 
 passenger_count = len(df)
 survival_rate = df["Survived"].mean()
-missing_count = int(df[FEATURES + ["Survived"]].isna().sum().sum())
+missing_count = int(df.isna().sum().sum())
 metric1, metric2, metric3 = st.columns(3)
 metric1.metric("Passengers", f"{passenger_count:,}")
 metric2.metric("Survival rate", f"{survival_rate:.1%}")
