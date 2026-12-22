@@ -18,7 +18,14 @@ st.caption("Dataset: Kaggle Titanic — Machine Learning from Disaster")
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(DATA_PATH)
+    data = pd.read_csv(DATA_PATH)
+    aliases = {
+        "survived": "Survived", "pclass": "Pclass", "sex": "Sex",
+        "age": "Age", "sibsp": "SibSp", "parch": "Parch",
+        "fare": "Fare", "embarked": "Embarked",
+    }
+    return data.rename(columns={column: aliases[column.lower()] for column in data.columns
+                                if column.lower() in aliases})
 
 
 if not DATA_PATH.exists():
