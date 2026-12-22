@@ -1,6 +1,6 @@
 # Titanic Survival Explorer
 
-A Streamlit app for exploring passenger survival patterns and estimating survival probability. This project is the Week 14 Streamlit practice app.
+A Streamlit app for exploring passenger survival patterns and estimating survival probability. This is the Week 14 Streamlit practice app.
 
 ## Features
 
@@ -9,31 +9,29 @@ A Streamlit app for exploring passenger survival patterns and estimating surviva
 - Enter passenger details to receive a survival prediction and estimated probability.
 - Train a reproducible classifier with missing-value handling, one-hot encoding, a stratified holdout evaluation, and a final fit on all labeled rows.
 
-## Setup
+## Run locally
 
-1. Download `train.csv` from Kaggle's **Titanic: Machine Learning from Disaster** competition and save it as `data/train.csv`.
-2. Create and activate a virtual environment, then install dependencies:
+The repository includes the Titanic data in `data/train.csv` and a trained model in `models/titanic.joblib`.
 
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate  # Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+```bash
+python3 -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run titanic_app.py
+```
 
-3. Train the model:
+To retrain the model after changing the data, run:
 
-   ```bash
-   python scripts/train_titanic_model.py
-   ```
+```bash
+python scripts/train_titanic_model.py
+```
 
-4. Start the app:
+The app accepts the standard Kaggle Titanic column names and lowercase equivalents. The trainer prints holdout metrics, then fits the final model on all labeled rows.
 
-   ```bash
-   streamlit run titanic_app.py
-   ```
+## Project files
 
-The trainer saves `models/titanic.joblib`. The app can show the exploration tabs without a trained model, but prediction becomes available after training.
-
-## Dataset
-
-The app uses Kaggle's Titanic competition training dataset, which contains passenger features and the target column `Survived`. The dataset is not included in this repository; download it from Kaggle and place it at `data/train.csv`.
+- `titanic_app.py` — Streamlit dashboard and survival prediction form.
+- `data/train.csv` — passenger records used by the app and trainer.
+- `models/titanic.joblib` — trained scikit-learn pipeline used for predictions.
+- `scripts/train_titanic_model.py` — model training and evaluation script.
+- `requirements.txt` — Python dependencies.
